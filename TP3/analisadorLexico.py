@@ -2,7 +2,7 @@ import ply.lex as lex
 
 #palavras reservadas: o enunciado só exige LIMIT
 reserved = {
-    'limit':  'LIMIT',
+    'LIMIT':  'LIMIT',
 }
 
 tokens = ['VAR', 'LANG', 'STRING', 'NUM', 'CONCEITO',
@@ -37,7 +37,7 @@ def t_NUM(t):
 
 def t_CONCEITO(t):
     r'\w+(:\w+)?'
-    t.type = reserved.get(t.value.lower(), 'CONCEITO')
+    t.type = reserved.get(t.value, 'CONCEITO')
     return t
 
 def t_newline(t):
